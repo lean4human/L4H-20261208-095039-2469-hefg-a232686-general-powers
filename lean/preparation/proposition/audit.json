@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series starts at degree zero and has constant term 1. The equation fixes the coefficient of x to 1.",
+      "clause": "normalized-series",
+      "conclusion": "The OEIS coefficients refer to the unique normalized series. Lean states its existence and uniqueness explicitly.",
+      "definitions": "PowerSeries ℚ is the rational formal-series ring. The normalization fixes the constant coefficient to 1.",
+      "dependencies": "Uses PowerSeries over ℚ and coefficientwise formal differentiation and substitution.",
+      "hypotheses": "The series satisfies the displayed formal derivative equation and its normalization.",
+      "nonvacuity": "Given coefficients through degree n, the degree-n right side is already determined. Dividing it by n+1 gives the next coefficient in ℚ, starting from 1.",
+      "quantifiers": "There exists exactly one normalized formal series in ℚ[[x]].",
+      "scope_and_credit": "OEIS A232686 revision 16, %N, the first %e expansion and %O, by Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 the right side is 1²=1, so the coefficient of x in A is 1.",
+      "clause": "derivative-substitution",
+      "conclusion": "The defining equation and normalization agree with the NAME and first EXAMPLE in A232686.",
+      "definitions": "A.subst composes A with X times its formal derivative. The square is applied to the composed series.",
+      "dependencies": "Mathlib formal derivative and substitution over ℚ.",
+      "hypotheses": "X times any formal derivative has zero constant coefficient, so it is a valid substitution argument.",
+      "nonvacuity": "Each coefficient of the composition is a finite sum because the inner constant coefficient is zero.",
+      "quantifiers": "The same series A occurs in the derivative, as the outer series, and in the inner argument.",
+      "scope_and_credit": "Paul D. Hanna's A232686 uses the square of the composition with xA′(x). The same research batch includes other equations for A232694, A232695 and A232696.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the coefficient formula gives a(0)=1. At n=1 the equation gives a(1)=1.",
+      "clause": "exponential-coefficients",
+      "conclusion": "The integer a n interprets the n-th OEIS term in the divisibility assertion and is determined by its rational image.",
+      "definitions": "coeff n A extracts the ordinary coefficient in ℚ. Multiplying by n.factorial yields the exponential coefficient.",
+      "dependencies": "Natural factorial, rational coefficients and the integer-to-rational coercion.",
+      "hypotheses": "A satisfies hannaA232686Series. The integer sequence is a conclusion of the target.",
+      "nonvacuity": "Integer coercion into ℚ is injective. The pinned TrureTuring result proves that each scaled coefficient is the rational image of an integer.",
+      "quantifiers": "One integer sequence represents the factorial-scaled coefficient at every natural index.",
+      "scope_and_credit": "The convention comes from OEIS A232686 %N, %e and %O. At commit 319003fd4fb142c40fd66dcc33ac1295944461b1, HannaA232686Congruences.result proves all-index integrality and the first two congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the cutoff is included. k=3 gives n≥5 and divisor 8. The first two COMMENTS conjectures have their own smaller starting indices.",
+      "clause": "powers-of-two-tail",
+      "conclusion": "The coefficient a(n) is divisible by 2^k throughout the claimed tail at each power.",
+      "definitions": "The original congruence to zero modulo 2^k is integer divisibility by (2 : ℤ)^k.",
+      "dependencies": "Uses integer divisibility and exponentiation. The independently rebuilt pinned result proves divisibility by 2 from index 2 and by 4 from index 4.",
+      "hypotheses": "k ≥ 3 makes 2k−1 positive, so natural subtraction here agrees with the original threshold.",
+      "nonvacuity": "For every k ≥ 3 the tail contains its first index 2k−1 and every larger natural index. The normalized series exists by the coefficient recursion.",
+      "quantifiers": "All natural k and n with k ≥ 3 and n ≥ 2k−1 are included, using the one coefficient sequence for all these pairs.",
+      "scope_and_credit": "Paul D. Hanna added the fourth CONJECTURES clause on Dec 3, 2013 in revision 3. This target follows the wording of revision 16. The exact even-index residue in the fifth clause asks for additional information.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is 5. The instance covers no index below 5.",
+      "clause": "modulo-eight-instance",
+      "conclusion": "The third original congruence is exactly the exponent-3 instance of the fourth.",
+      "definitions": "When the exponent equals three, the divisor 2^3 evaluates to 8 and the lower bound 2·3−1 evaluates to 5.",
+      "dependencies": "The specialization follows by numeral evaluation and universal instantiation.",
+      "hypotheses": "The exponent 3 satisfies the lower bound.",
+      "nonvacuity": "Both conditions hold at k=3, n=5.",
+      "quantifiers": "Specialize the universal exponent to 3 and retain every natural index n≥5.",
+      "scope_and_credit": "OEIS revision 3 by Paul D. Hanna introduced the third and fourth CONJECTURES clauses together, and revision 16 retains both.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "105bb1bf5cf9f7b57995164a304846f80802a37be6defa562fdeb4380118495f",
+  "repository": "lean4human/L4H-20261208-095039-2469-hefg-a232686-general-powers",
+  "reviewer_operation": "site-review-b-w5WFvy63JaUosnjynFl7HR5wi6fEk9LNPEB6axywE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and Chinese statement give the same normalization, equation, EGF convention and integer divisibility bounds as the official Target.lean. These clauses reproduce the fourth conjectured congruence of OEIS A232686 revision 16, with its separately printed third congruence following by k=3. The published sequence starts at zero and the first series expansion fixes A(0)=1. The rational formal-series equation is triangular, which justifies the explicit existence and uniqueness conjunct. Paul D. Hanna's revision 3 introduces both clauses on December 3, 2013. The fixed TrureTuring declaration establishes integrality and the two separately nominated low-modulus congruences. The even-index exact residue and the related sum of term residues have different statements.",
+  "source_digest": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf",
+  "target_id": "proposition"
+}

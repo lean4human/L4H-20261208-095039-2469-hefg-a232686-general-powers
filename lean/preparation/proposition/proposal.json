@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying",
+      "id": "normalized-series",
+      "lean_fragment": "(∃! A : PowerSeries ℚ, hannaA232686Series A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$",
+      "id": "derivative-substitution",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = (A.subst (X * derivative (R := ℚ) A)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$",
+      "id": "exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$2^k\\mid a(n)\\qquad(k,n\\in\\mathbb{N},\\ k\\ge 3,\\ n\\ge 2k-1).$$",
+      "id": "powers-of-two-tail",
+      "lean_fragment": "∀ k n : ℕ, 3 ≤ k → 2 * k - 1 ≤ n → (2 : ℤ) ^ k ∣ a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The separately stated congruence $8\\mid a(n)$ for $n\\ge 5$ is the case $k=3$.",
+      "id": "modulo-eight-instance",
+      "lean_fragment": "∀ k n : ℕ, 3 ≤ k → 2 * k - 1 ≤ n → (2 : ℤ) ^ k ∣ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4eb60ae148b84b5fef518228c0e0085032da838",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether 2^k divides each factorial-scaled coefficient at index n≥2k−1 for every k≥3. The modulo 8 assertion is its first instance.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A232686 revision 3 on December 3, 2013. Revision 16 records the cited wording. TrureTuring proves integrality and the two low-modulus congruences in the cited version.",
+      "motivation": "The conjecture gives a degree cutoff for the nonzero residues of Hanna’s exponential generating function coefficients at each modulus 2^k.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying\n\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\n\nDefine the sequence by\n\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\n\nHanna’s conjecture is\n\n$$2^k\\mid a(n)\\qquad(k,n\\in\\mathbb{N},\\ k\\ge 3,\\ n\\ge 2k-1).$$\n\nThe separately stated congruence $8\\mid a(n)$ for $n\\ge 5$ is the case $k=3$.",
+      "title": "Hanna’s powers-of-two divisibility conjecture for OEIS A232686"
+    },
+    "zh": {
+      "contribution": "原题询问对每个 k≥3，是否从 n≥2k−1 起，阶乘缩放的系数都被 2^k 整除。模 8 同余是 k=3 的情形。",
+      "credit": "Paul D. Hanna 于 2013 年 12 月 3 日在 OEIS A232686 第 3 版提出猜想。所引文字见第 16 版。所引 TrureTuring 版本证明了整数性以及模 2、模 4 的两条同余。",
+      "motivation": "猜想给出了在每个模数 2^k 下，Hanna 指数生成函数系数的非零余数所能出现的下标上限。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足下列条件的唯一形式幂级数。\n\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\n\n定义数列\n\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\n\nHanna 的猜想为\n\n$$2^k\\mid a(n)\\qquad(k,n\\in\\mathbb{N},\\ k\\ge 3,\\ n\\ge 2k-1).$$\n\n原文另列对所有 $n\\ge 5$ 的同余 $8\\mid a(n)$，即 $k=3$ 的情形。",
+      "title": "Hanna 的 OEIS A232686 二次幂整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095039-2469-hefg-a232686-general-powers",
+  "review_scope": {
+    "boundary_cases": "The expansion includes n=0. The divisibility range begins at k=3 and n=5 and includes equality at every cutoff. Natural subtraction has the usual value because k≥3.",
+    "correspondence": {
+      "conclusion": "For every pair of admissible indices the integer 2^k divides the term a(n). The target presents existence and uniqueness and the integral coefficient representation explicitly.",
+      "correspondence": "Lean implements the normalized formal equation, all-index coefficient representation and the two bounds literally. The separately printed modulo 8 assertion is equivalent to the k=3 instance.",
+      "definitions": "A is a rational formal power series with constant term 1 and A′(x)=A(xA′(x))². The integer coefficients a(n) are n! times the ordinary coefficients.",
+      "hypotheses": "k and n are natural numbers, k≥3 and n≥2k−1. The inner series xA′(x) has zero constant term.",
+      "reviewer": "site-review-b-w5WFvy63JaUosnjynFl7HR5wi6fEk9LNPEB6axywE",
+      "scope": "The third and fourth OEIS congruences are covered. The first and second have their own separately registered cutoffs. The fifth specifies exact even-index residues, and the EXAMPLE on sums uses the conjectured tail to define a related sequence.",
+      "source_statement": "OEIS A232686 revision 16, %C fourth congruence under CONJECTURES. The normalization and EGF conventions are in %N, %e and %O. Revision 3 identifies the proposer and date."
+    },
+    "dependencies": "Mathlib formal power series, derivative, substitution, factorial and divisibility. The pinned TrureTuring result supplies background for the integral representation and lower moduli.",
+    "domains": "Rational formal power series, natural coefficient indices and exponents including zero in their underlying type, and integer terms and divisors.",
+    "nonvacuity": "The normalized rational series exists uniquely by recursion on ordinary coefficients. The integrality statement has a pinned theorem and each admissible exponent has a nonempty index range.",
+    "preparer": "site-publication-b4eb60ae148b84b5fef518228c0e0085032da838",
+    "reviewer": "site-review-b-w5WFvy63JaUosnjynFl7HR5wi6fEk9LNPEB6axywE",
+    "source_sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf",
+    "target_digest": "577c0d002349573473b78109e7b829007a0c8425138dc41435b4d3a1fc26bc00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Internal entry, revision 16, fourth congruence in %C “CONJECTURES.” “a(n) == 0 (mod 2^k) for n>=(2*k-1), k>=3.” The preceding line reads “a(n) == 0 (mod 2^3) for n>=5.” The equation is in %N, the constant term in the first E.g.f. example in %e, and the offset in %O.",
+    "path": "README.md",
+    "prior_credit": "At the cited commit, TrureTuring’s HannaA232686Congruences.result establishes integral factorial-scaled coefficients at every index, divisibility by 2 for n ≥ 2 and divisibility by 4 for n ≥ 4. The dossier records the additional powers-of-two conjecture as outside that settlement.",
+    "revision": "b4eb60ae148b84b5fef518228c0e0085032da838",
+    "sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf"
+  },
+  "source_digest": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf",
+  "sources": {
+    "README.md": {
+      "sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\n\nopen PowerSeries\n\ndef hannaA232686Series (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = (A.subst (X * derivative (R := ℚ) A)) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, hannaA232686Series A) ∧\n    ∀ A : PowerSeries ℚ, hannaA232686Series A →\n      ∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n          ∀ k n : ℕ, 3 ≤ k → 2 * k - 1 ≤ n → (2 : ℤ) ^ k ∣ a n\n",
+    "state": "preparing",
+    "target_digest": "577c0d002349573473b78109e7b829007a0c8425138dc41435b4d3a1fc26bc00"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "此猜想若成立，则对每个 $n\\ge 5$，$a(n)$ 的 2 进赋值至少为 $\\lfloor(n+1)/2\\rfloor$。对每个 $k\\ge 3$，此界还给出模 $2^k$ 的非零余数的下标上限。"
         }
       },
+      "review": {
+        "boundary_cases": "The expansion includes n=0. The divisibility range begins at k=3 and n=5 and includes equality at every cutoff. Natural subtraction has the usual value because k≥3.",
+        "correspondence": {
+          "conclusion": "For every pair of admissible indices the integer 2^k divides the term a(n). The target presents existence and uniqueness and the integral coefficient representation explicitly.",
+          "correspondence": "Lean implements the normalized formal equation, all-index coefficient representation and the two bounds literally. The separately printed modulo 8 assertion is equivalent to the k=3 instance.",
+          "definitions": "A is a rational formal power series with constant term 1 and A′(x)=A(xA′(x))². The integer coefficients a(n) are n! times the ordinary coefficients.",
+          "hypotheses": "k and n are natural numbers, k≥3 and n≥2k−1. The inner series xA′(x) has zero constant term.",
+          "reviewer": "site-review-b-w5WFvy63JaUosnjynFl7HR5wi6fEk9LNPEB6axywE",
+          "scope": "The third and fourth OEIS congruences are covered. The first and second have their own separately registered cutoffs. The fifth specifies exact even-index residues, and the EXAMPLE on sums uses the conjectured tail to define a related sequence.",
+          "source_statement": "OEIS A232686 revision 16, %C fourth congruence under CONJECTURES. The normalization and EGF conventions are in %N, %e and %O. Revision 3 identifies the proposer and date."
+        },
+        "dependencies": "Mathlib formal power series, derivative, substitution, factorial and divisibility. The pinned TrureTuring result supplies background for the integral representation and lower moduli.",
+        "domains": "Rational formal power series, natural coefficient indices and exponents including zero in their underlying type, and integer terms and divisors.",
+        "evidence": {
+          "audit_sha256": "cf46e2262632937a48ff2891f9fdf02222ad8584cfe8b67bd9e795e08e140638",
+          "owner_pull_request": 1,
+          "proposal_sha256": "105bb1bf5cf9f7b57995164a304846f80802a37be6defa562fdeb4380118495f"
+        },
+        "nonvacuity": "The normalized rational series exists uniquely by recursion on ordinary coefficients. The integrality statement has a pinned theorem and each admissible exponent has a nonempty index range.",
+        "preparer": "site-publication-b4eb60ae148b84b5fef518228c0e0085032da838",
+        "reviewer": "site-review-b-w5WFvy63JaUosnjynFl7HR5wi6fEk9LNPEB6axywE",
+        "source_sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf",
+        "target_digest": "577c0d002349573473b78109e7b829007a0c8425138dc41435b4d3a1fc26bc00"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b4eb60ae148b84b5fef518228c0e0085032da838",
         "sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "577c0d002349573473b78109e7b829007a0c8425138dc41435b4d3a1fc26bc00"
     }
   }
