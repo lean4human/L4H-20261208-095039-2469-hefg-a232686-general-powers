@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095039-2469-hefg-a232686-general-powers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying\n\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\n\nDefine the sequence by\n\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\n\nHanna’s conjecture is\n\n$$2^k\\mid a(n)\\qquad(k,n\\in\\mathbb{N},\\ k\\ge 3,\\ n\\ge 2k-1).$$\n\nThe separately stated congruence $8\\mid a(n)$ for $n\\ge 5$ is the case $k=3$.",
+          "title": "Hanna’s powers-of-two divisibility conjecture for OEIS A232686",
+          "value": "This would bound the 2-adic valuation of $a(n)$ below by $\\lfloor(n+1)/2\\rfloor$ for every $n\\ge 5$. At each modulus $2^k$ with $k\\ge 3$, the bound also gives a finite cutoff for the nonzero residues."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足下列条件的唯一形式幂级数。\n\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\n\n定义数列\n\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\n\nHanna 的猜想为\n\n$$2^k\\mid a(n)\\qquad(k,n\\in\\mathbb{N},\\ k\\ge 3,\\ n\\ge 2k-1).$$\n\n原文另列对所有 $n\\ge 5$ 的同余 $8\\mid a(n)$，即 $k=3$ 的情形。",
+          "title": "Hanna 的 OEIS A232686 二次幂整除猜想",
+          "value": "此猜想若成立，则对每个 $n\\ge 5$，$a(n)$ 的 2 进赋值至少为 $\\lfloor(n+1)/2\\rfloor$。对每个 $k\\ge 3$，此界还给出模 $2^k$ 的非零余数的下标上限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Internal entry, revision 16, fourth congruence in %C “CONJECTURES.” “a(n) == 0 (mod 2^k) for n>=(2*k-1), k>=3.” The preceding line reads “a(n) == 0 (mod 2^3) for n>=5.” The equation is in %N, the constant term in the first E.g.f. example in %e, and the offset in %O.",
+        "path": "README.md",
+        "prior_credit": "At the cited commit, TrureTuring’s HannaA232686Congruences.result establishes integral factorial-scaled coefficients at every index, divisibility by 2 for n ≥ 2 and divisibility by 4 for n ≥ 4. The dossier records the additional powers-of-two conjecture as outside that settlement.",
+        "revision": "b4eb60ae148b84b5fef518228c0e0085032da838",
+        "sha256": "10ace03d2f2e86c0afd4822cbee6960495061b593f93332b2e82b994895bdebf"
+      },
+      "state": "preparing",
+      "target_digest": "577c0d002349573473b78109e7b829007a0c8425138dc41435b4d3a1fc26bc00"
+    }
+  }
 }
